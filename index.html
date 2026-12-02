@@ -110,8 +110,6 @@ body{display:flex;justify-content:center;min-height:100vh}
 #hero{width:calc(100% - 40px);text-align:center;padding:18px 0 10px;z-index:1}
 #hero-tagline{font-size:12px;color:var(--text-dim);font-weight:500;letter-spacing:.2px;line-height:1.55;margin-bottom:6px}
 #hero-caps{font-size:9px;color:var(--text-muted);letter-spacing:2.8px;text-transform:uppercase;font-weight:700}
-#hero-badge{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 12px;border:1px solid var(--border);border-radius:20px;font-size:9px;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;background:var(--surface)}
-#hero-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:glow-pulse 2.5s ease-in-out infinite;flex-shrink:0}
 
 /* ══ CONNECTION INFO ══ */
 #conn-card{width:calc(100% - 40px);margin-top:14px;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-card);z-index:1}
@@ -315,12 +313,7 @@ body{display:block;background:#061635;color:var(--text);font-family:Inter,"Segoe
 .rail-brand strong b,.brand-name b{color:#0083ff}
 .rail-brand small{display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(12px,1.4vw,20px);letter-spacing:-.035em;margin-top:3px}
 .rail-brand small::before,.rail-brand small::after{content:"";display:block;width:22px;height:2px;background:#a23cff}
-.rail-nav{display:grid}
-.rail-nav a{color:white;display:flex;align-items:center;gap:15px;min-height:clamp(44px,3.9vw,59px);padding:10px clamp(13px,1.5vw,26px);border-bottom:1px solid #6983bf55;text-decoration:none;font-size:clamp(15px,1.35vw,21px);font-weight:550;letter-spacing:-.026em}
-.rail-nav .ico{width:25px;height:25px}
-.rail-nav a:hover,.rail-nav a:focus-visible{background:#ffffff17}
-.rail-nav a[aria-current]{background:linear-gradient(105deg,#0076fa,#2d4dff 46%,#9a20e7);border:1px solid #6ba2ff;border-radius:12px;box-shadow:inset 0 2px 6px #ffffff42,0 4px 13px #0004}
-.router-tile{margin:clamp(30px,7vh,78px) 7px 55px;text-align:center;padding:12px 8px 21px;border:1px solid #426ed0;border-radius:19px;background:radial-gradient(ellipse at 84% 105%,#412191,transparent 62%),linear-gradient(125deg,#0b3165,#091e49 70%);box-shadow:inset 0 1px 5px #7996fb19}
+.router-tile{margin:0 7px 55px;text-align:center;padding:12px 8px 21px;border:1px solid #426ed0;border-radius:19px;background:radial-gradient(ellipse at 84% 105%,#412191,transparent 62%),linear-gradient(125deg,#0b3165,#091e49 70%);box-shadow:inset 0 1px 5px #7996fb19}
 .router-image{width:min(88%,210px);display:block;aspect-ratio:230/125;margin:auto;filter:drop-shadow(0 4px 7px #082680)}
 .router-tile strong,.router-tile small{display:block}.router-tile strong{font-size:clamp(15px,1.4vw,21px)}.router-tile small{margin-top:5px;color:#cfddff;font-size:12px}
 .workspace{isolation:isolate;min-width:0;min-height:100vh;border-radius:28px 0 0 28px;background:radial-gradient(ellipse at 55% 40%,#fafaff 0%,transparent 66%),linear-gradient(130deg,var(--sky),var(--bg) 42%,#e0eaff);padding-bottom:18px}
@@ -337,11 +330,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #2781ff;outline-offset:3p
 #hero-caps{font-size:clamp(13px,1.25vw,19px);font-weight:450;line-height:1.5;letter-spacing:-.02em;color:var(--text-dim);text-transform:none;margin-top:4px}
 .hero-controls{display:flex;align-items:center;gap:9px;position:relative;z-index:11}
 #hero{position:relative;z-index:9}
-#lang-btn,#hero-badge{min-height:39px;border:1px solid #fff;box-shadow:var(--panel-shadow);background:#fafbff;border-radius:22px;margin:0;padding:8px 14px;color:#273d74;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;white-space:nowrap}
+#lang-btn{min-height:39px;border:1px solid #fff;box-shadow:var(--panel-shadow);background:#fafbff;border-radius:22px;margin:0;padding:8px 14px;color:#273d74;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;white-space:nowrap}
 #lang-btn svg:first-child{width:17px;height:17px}
 #lang-dropdown{background:#fff;box-shadow:var(--panel-shadow);border-color:var(--border)}
-.time-symbol::before{content:"☀";color:#ee9120;font-size:20px;line-height:1}
-[data-theme="night"] .time-symbol::before,[data-theme="dusk"] .time-symbol::before{content:"☾";color:#7050ca}
 .workbench{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.22fr) minmax(0,1fr);align-items:center;gap:clamp(10px,1.3vw,22px);padding:4px 0 13px}
 #conn-card,.pcard,#quality,#history-section,#footer{border:1px solid #fff;border-radius:19px;background:linear-gradient(135deg,#fff,#f8f9ff);box-shadow:var(--panel-shadow)}
 :root[data-theme] #conn-card{width:100%;padding:clamp(13px,1.3vw,23px);margin:0;min-width:0;box-shadow:var(--panel-shadow)}
@@ -402,7 +393,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2781ff;outline-offset:3p
 #footer-research{margin:0;color:var(--text-muted);opacity:1}
 @media(min-width:1650px){.workspace{display:flex;flex-direction:column}.dashboard{width:100%}}
 @media(max-width:1150px) and (min-width:801px){
-  :root[data-theme]{--rail:190px}.rail-nav a{font-size:15px}
+  :root[data-theme]{--rail:190px}
   .workbench{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
   #primary-cards{grid-column:1/-1;grid-template-columns:1fr 1fr}.pcard{min-height:72px}
   #hero{flex-wrap:wrap}.hero-controls{margin-left:auto}
@@ -453,9 +444,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #2781ff;outline-offset:3p
       </g>
     </symbol>
     <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5.5 12a10.7 10.7 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9M5 9v12h5v-6h4v6h5V9"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></symbol>
-    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 19v-5m6 5V8m6 11V5m6 14V2" stroke-width="3.3"/></symbol>
     <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
     <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M6 7.5h2m-2 10h2"/></symbol>
@@ -474,7 +462,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #2781ff;outline-offset:3p
 
 <div id="app"><div id="ambient"></div><aside class="rail"><div class="rail-brand"><svg class="monogram" aria-hidden="true" focusable="false"><use href="#sh-radar"/></svg>
   <strong><b>SH</b> PULSE</strong><small>Network Intelligence</small></div>
-  <nav class="rail-nav"><a href="#hero"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span data-copy="home">Inici</span></a><a href="#diagnostic"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span data-copy="test">Diagnòstic</span></a><a href="#history-section"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-history"/></svg><span data-copy="past">Historial</span></a><a href="#conn-card"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-net"/></svg><span data-copy="net">Xarxa</span></a></nav>
   <div class="router-tile"><svg class="router-image" aria-hidden="true" focusable="false"><use href="#router-art"/></svg><strong data-copy="test">Diagnòstic</strong><small>SH Pulse · Network Intelligence</small></div></aside><div class="workspace"><header id="topbar"><a id="logo-wrap" href="#hero" aria-label="SH Pulse"><svg class="monogram" aria-hidden="true" focusable="false"><use href="#sh-radar"/></svg><span class="brand-name"><b>SH</b> PULSE</span><span class="brand-caption">Network Intelligence</span></a>
   <div class="top-tools"><svg class="ico top-wifi" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg></div></header><main class="dashboard"><section id="hero"><div><h1 id="hero-tagline">Diagnòstic de la teva connexió</h1>
     <p id="hero-caps"></p></div><div class="hero-controls"><div style="position:relative">
@@ -485,8 +472,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2781ff;outline-offset:3p
     </button>
     <div id="lang-dropdown"></div>
   </div>
-
-    <div id="hero-badge"><span class="time-symbol" aria-hidden="true"></span><span id="hero-time-label"></span></div></div></section><div class="workbench"><section id="conn-card"><div class="connection-head"><svg class="ico connection-wifi" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg>
+</div></section><div class="workbench"><section id="conn-card"><div class="connection-head"><svg class="ico connection-wifi" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg>
     <span id="conn-status-badge"><span id="conn-status-dot"></span><span id="conn-status-text"></span></span></div>
     <h2 id="conn-title-txt"></h2><dl class="facts"><div><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg><dt><span data-copy="isp">Operador</span></dt><dd id="conn-isp">—</dd></div><div><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-net"/></svg><dt><span data-copy="ip">IP pública</span></dt><dd id="conn-ip">—</dd></div><div><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><dt><span data-copy="location">Ubicació</span></dt><dd id="conn-city">—</dd></div><div><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-server"/></svg><dt><span data-copy="server">Servidor</span></dt><dd id="conn-server">—</dd></div></dl></section><section id="diagnostic" class="test-panel"><!-- GAUGE -->
 <div id="gauge-section">
@@ -759,10 +745,7 @@ function recQLabel(r){return recComplete(r)?qLabel(r.dl,r.ul):(T[lang].incShort|
 
 const screenCopy={
   "ca": {
-    "home": "Inici",
     "test": "Diagnòstic",
-    "past": "Historial",
-    "net": "Xarxa",
     "isp": "Operador",
     "ip": "IP pública",
     "location": "Ubicació",
@@ -770,10 +753,7 @@ const screenCopy={
     "intro": "Mesura la velocitat de baixada i pujada de la teva xarxa."
   },
   "es": {
-    "home": "Inicio",
     "test": "Diagnóstico",
-    "past": "Historial",
-    "net": "Red",
     "isp": "Operador",
     "ip": "IP pública",
     "location": "Ubicación",
@@ -781,10 +761,7 @@ const screenCopy={
     "intro": "Mide la velocidad de descarga y subida de tu red."
   },
   "en": {
-    "home": "Home",
     "test": "Diagnostics",
-    "past": "History",
-    "net": "Network",
     "isp": "Provider",
     "ip": "Public IP",
     "location": "Location",
@@ -792,10 +769,7 @@ const screenCopy={
     "intro": "Measure your network’s download and upload speeds."
   },
   "fr": {
-    "home": "Accueil",
     "test": "Diagnostic",
-    "past": "Historique",
-    "net": "Réseau",
     "isp": "Opérateur",
     "ip": "IP publique",
     "location": "Localisation",
@@ -803,10 +777,7 @@ const screenCopy={
     "intro": "Mesurez les débits descendant et montant de votre réseau."
   },
   "de": {
-    "home": "Start",
     "test": "Diagnose",
-    "past": "Verlauf",
-    "net": "Netzwerk",
     "isp": "Anbieter",
     "ip": "Öffentliche IP",
     "location": "Standort",
@@ -814,10 +785,7 @@ const screenCopy={
     "intro": "Miss die Download- und Uploadgeschwindigkeit deines Netzwerks."
   },
   "it": {
-    "home": "Home",
     "test": "Diagnostica",
-    "past": "Cronologia",
-    "net": "Rete",
     "isp": "Operatore",
     "ip": "IP pubblico",
     "location": "Posizione",
@@ -825,10 +793,7 @@ const screenCopy={
     "intro": "Misura la velocità di download e upload della tua rete."
   },
   "pt": {
-    "home": "Início",
     "test": "Diagnóstico",
-    "past": "Histórico",
-    "net": "Rede",
     "isp": "Operador",
     "ip": "IP público",
     "location": "Localização",
@@ -836,10 +801,7 @@ const screenCopy={
     "intro": "Mede a velocidade de transferência e envio da tua rede."
   },
   "nl": {
-    "home": "Start",
     "test": "Diagnose",
-    "past": "Geschiedenis",
-    "net": "Netwerk",
     "isp": "Provider",
     "ip": "Openbaar IP-adres",
     "location": "Locatie",
@@ -847,10 +809,7 @@ const screenCopy={
     "intro": "Meet de download- en uploadsnelheid van je netwerk."
   },
   "pl": {
-    "home": "Start",
     "test": "Diagnostyka",
-    "past": "Historia",
-    "net": "Sieć",
     "isp": "Operator",
     "ip": "Publiczny adres IP",
     "location": "Lokalizacja",
@@ -858,10 +817,7 @@ const screenCopy={
     "intro": "Zmierz prędkość pobierania i wysyłania danych w swojej sieci."
   },
   "sv": {
-    "home": "Start",
     "test": "Diagnostik",
-    "past": "Historik",
-    "net": "Nätverk",
     "isp": "Operatör",
     "ip": "Offentlig IP-adress",
     "location": "Plats",
@@ -869,10 +825,7 @@ const screenCopy={
     "intro": "Mät nätverkets nedladdnings- och uppladdningshastighet."
   },
   "ro": {
-    "home": "Acasă",
     "test": "Diagnostic",
-    "past": "Istoric",
-    "net": "Rețea",
     "isp": "Operator",
     "ip": "IP public",
     "location": "Locație",
@@ -880,10 +833,7 @@ const screenCopy={
     "intro": "Măsoară vitezele de descărcare și de încărcare ale rețelei tale."
   },
   "el": {
-    "home": "Αρχική",
     "test": "Διάγνωση",
-    "past": "Ιστορικό",
-    "net": "Δίκτυο",
     "isp": "Πάροχος",
     "ip": "Δημόσια IP",
     "location": "Τοποθεσία",
@@ -896,15 +846,6 @@ function updateDialLabel(){
   document.getElementById('dial-label').textContent=phase==='upload'?t.ul:
     (phase==='download'||phase==='done')?t.dl:screenCopy[lang].test;
 }
-function syncRail(){
-  const current=location.hash||'#hero';
-  document.querySelectorAll('.rail-nav a').forEach(a=>{
-    if(a.hash===current)a.setAttribute('aria-current','location');
-    else a.removeAttribute('aria-current');
-  });
-}
-window.addEventListener('hashchange',syncRail);
-syncRail();
 function applyLang(l){
   lang=l;const t=T[l];document.documentElement.lang=l;
   document.getElementById('hero-tagline').textContent=t.heading;
@@ -927,7 +868,7 @@ function applyLang(l){
   document.querySelectorAll('.lang-opt').forEach(b=>b.classList.toggle('active',b.dataset.code===l));
   if(phase==='idle')setStatus(t.idle,idleColor(),false);
   if(phase==='done')renderOutcome();
-  updateBtn();renderHistory();updateHeroBadge();updateConnCard();updateEstimate();
+  updateBtn();renderHistory();updateConnCard();updateEstimate();
 }
 const ddEl=document.getElementById('lang-dropdown');
 Object.entries(LANGS).forEach(([code,name])=>{
@@ -1424,18 +1365,12 @@ const THEME_AMBIENT={
   night:'rgba(0,212,255,0.07)',dawn:'rgba(77,208,225,0.09)',
   day:'rgba(0,136,184,0.06)',golden:'rgba(201,168,76,0.11)',dusk:'rgba(168,85,247,0.09)'
 };
-function updateHeroBadge(){
-  const t=document.documentElement.dataset.theme||'night';
-  const el=document.getElementById('hero-time-label');
-  if(el&&T[lang]&&T[lang][t])el.textContent=T[lang][t];
-}
 function _applyThemeVisuals(t){
   document.documentElement.dataset.theme=t;
   const tmMeta=document.querySelector('meta[name="theme-color"]');
   if(tmMeta)tmMeta.setAttribute('content',THEME_BG[t]);
   document.getElementById('ambient').style.background=`radial-gradient(circle,${THEME_AMBIENT[t]} 0%,transparent 62%)`;
   if(phase==='idle')setStatus(T[lang].idle,idleColor(),false);
-  updateHeroBadge();
   resetBtn();
 }
 function applyTimeTheme(){
