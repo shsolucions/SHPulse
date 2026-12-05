@@ -438,14 +438,15 @@ button:focus-visible,a:focus-visible{outline:3px solid #2781ff;outline-offset:3p
 #pulse-update-dialog p{margin:12px 0}
 #pulse-update-status{padding:9px 14px;margin-bottom:12px;color:#10294d;background:#e8f2ff;border-radius:12px}
 .rail-brand .prisma-monogram{width:min(52%,105px);height:auto;aspect-ratio:1}
-#logo-wrap .prisma-monogram{width:clamp(39px,5vw,63px);height:auto;aspect-ratio:1;flex:none}
+#logo-wrap .prisma-monogram{width:64px;height:64px;object-fit:contain;flex:none}
+@media(max-width:600px){#logo-wrap .prisma-monogram{width:50px;height:50px}}
 .pulse-prisma-pill.app-pill-icon{background:none;box-shadow:none}
 .pulse-prisma-pill img{width:100%;height:auto;display:block}
 </style>
 <meta name="shpulse-release" content="__SH_PULSE_RELEASE__">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="/brand/prisma-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/brand/prisma-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/prisma-v2-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/prisma-v2-180.png">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbol-bank">
@@ -486,9 +487,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #2781ff;outline-offset:3p
   </defs>
 </svg>
 
-<div id="app"><div id="ambient"></div><aside class="rail"><div class="rail-brand"><img class="monogram prisma-monogram" src="/brand/prisma-192.png" width="192" height="192" alt="">
+<div id="app"><div id="ambient"></div><aside class="rail"><div class="rail-brand"><img class="monogram prisma-monogram" src="/brand/prisma-v2-192.png" width="192" height="192" alt="">
   <strong><b>SH</b> PULSE</strong><small>Network Intelligence</small></div>
-  <div class="router-tile"><svg class="router-image" aria-hidden="true" focusable="false"><use href="#router-art"/></svg><strong data-copy="test">Diagnòstic</strong><small>SH Pulse · Network Intelligence</small></div></aside><div class="workspace"><header id="topbar"><a id="logo-wrap" href="#hero" aria-label="SH Pulse"><img class="monogram prisma-monogram" src="/brand/prisma-192.png" width="192" height="192" alt=""><span class="brand-name"><b>SH</b> PULSE</span><span class="brand-caption">Network Intelligence</span></a>
+  <div class="router-tile"><svg class="router-image" aria-hidden="true" focusable="false"><use href="#router-art"/></svg><strong data-copy="test">Diagnòstic</strong><small>SH Pulse · Network Intelligence</small></div></aside><div class="workspace"><header id="topbar"><a id="logo-wrap" href="#hero" aria-label="SH Pulse"><img class="monogram prisma-monogram" src="/brand/prisma-v2-192.png" width="64" height="64" alt=""><span class="brand-name"><b>SH</b> PULSE</span><span class="brand-caption">Network Intelligence</span></a>
   <div class="top-tools"><svg class="ico top-wifi" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg></div></header><main class="dashboard">
 <section id="pulse-update" class="pulse-update" hidden aria-labelledby="pulse-update-title">
 <strong id="pulse-update-title" role="status">Actualització disponible</strong>
@@ -665,7 +666,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2781ff;outline-offset:3p
   <div id="footer-apps-label">SH Apps</div>
   <div id="footer-apps">
     <a href="." class="app-pill active-app">
-      <div class="app-pill-icon pulse-prisma-pill"><img src="/brand/prisma-192.png" width="192" height="192" alt=""></div>
+      <div class="app-pill-icon pulse-prisma-pill"><img src="/brand/prisma-v2-192.png" width="192" height="192" alt=""></div>
       <div class="app-pill-info">
         <span class="app-pill-name">SH Pulse</span>
         <span class="app-pill-status" id="footer-status-pulse">Activa</span>

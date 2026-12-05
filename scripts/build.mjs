@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const root=new URL('../',import.meta.url);
 const html=await readFile(new URL('index.html',root),'utf8');
-const files=['manifest.webmanifest','brand/prisma-180.png','brand/prisma-192.png','brand/prisma-512.png'];
+const files=['manifest.webmanifest','brand/prisma-v2-180.png','brand/prisma-v2-192.png','brand/prisma-v2-512.png'];
 const assets=await Promise.all(files.map(async name=>[name,await readFile(new URL(name,root))]));
 const marker='__SH_PULSE_RELEASE__';
 if(html.split(marker).length!==2)throw new Error('Expected exactly one SH Pulse release marker');
