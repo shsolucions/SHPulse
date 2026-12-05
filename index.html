@@ -419,6 +419,15 @@ button:focus-visible,a:focus-visible{outline:3px solid #2781ff;outline-offset:3p
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto !important;animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
 
+
+.network-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:8px;margin-top:12px}
+.network-fields label{min-width:0;font-size:12px;color:var(--text-dim)}
+.network-fields input,.network-fields select{display:block;width:100%;margin-top:4px;padding:7px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+.network-fields small{grid-column:1/-1;color:var(--text-muted);font-size:10px;line-height:1.35}
+.hist-meta{min-width:0;max-width:100%;flex:1 1 155px;text-align:right}
+.hist-network{font-size:11px;color:var(--text-dim);overflow-wrap:anywhere;line-height:1.4}
+.hist-meta .hist-date{font-size:11px;white-space:normal}
+#cr-network{text-align:left;margin-top:8px}
 </style>
 </head>
 <body>
@@ -474,7 +483,16 @@ button:focus-visible,a:focus-visible{outline:3px solid #2781ff;outline-offset:3p
   </div>
 </div></section><div class="workbench"><section id="conn-card"><div class="connection-head"><svg class="ico connection-wifi" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg>
     <span id="conn-status-badge"><span id="conn-status-dot"></span><span id="conn-status-text"></span></span></div>
-    <h2 id="conn-title-txt"></h2><dl class="facts"><div><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg><dt><span data-copy="isp">Operador</span></dt><dd id="conn-isp">—</dd></div><div><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-net"/></svg><dt><span data-copy="ip">IP pública</span></dt><dd id="conn-ip">—</dd></div><div><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><dt><span data-copy="location">Ubicació</span></dt><dd id="conn-city">—</dd></div><div><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-server"/></svg><dt><span data-copy="server">Servidor</span></dt><dd id="conn-server">—</dd></div></dl></section><section id="diagnostic" class="test-panel"><!-- GAUGE -->
+    <h2 id="conn-title-txt"></h2><dl class="facts"><div><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg><dt><span data-copy="isp">Operador</span></dt><dd id="conn-isp">—</dd></div><div><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-net"/></svg><dt><span data-copy="ip">IP pública</span></dt><dd id="conn-ip">—</dd></div><div><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><dt><span data-copy="location">Ubicació</span></dt><dd id="conn-city">—</dd></div><div><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-server"/></svg><dt><span data-copy="server">Servidor</span></dt><dd id="conn-server">—</dd></div></dl>
+    <div class="network-fields">
+      <label><span id="network-type-label"></span><select id="network-type">
+        <option value=""></option><option value="wifi">Wi-Fi</option>
+        <option value="cellular"></option><option value="ethernet"></option>
+      </select></label>
+      <label id="wifi-field" hidden><span id="wifi-name-label"></span><input id="wifi-name" maxlength="64" autocomplete="off" aria-describedby="wifi-note"></label>
+      <small id="wifi-note" hidden></small>
+    </div>
+</section><section id="diagnostic" class="test-panel"><!-- GAUGE -->
 <div id="gauge-section">
 <div id="gauge-wrap">
   <svg id="gauge" viewBox="21 28 258 182">
@@ -605,6 +623,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2781ff;outline-offset:3p
       <span id="cr-quality-badge"></span>
       <span id="cr-datetime"></span>
     </div>
+    <div id="cr-network" class="hist-network"></div>
   </div>
 
   <div id="history-list">
@@ -846,6 +865,133 @@ function updateDialLabel(){
   document.getElementById('dial-label').textContent=phase==='upload'?t.ul:
     (phase==='download'||phase==='done')?t.dl:screenCopy[lang].test;
 }
+const networkCopy={
+  "ca": {
+    "type": "Tipus de connexió",
+    "mobile": "Dades mòbils",
+    "ethernet": "Cable Ethernet",
+    "unknown": "Tipus no detectat",
+    "name": "Nom de la Wi-Fi",
+    "note": "Escriu el nom que mostra el dispositiu. El navegador no el pot llegir."
+  },
+  "es": {
+    "type": "Tipo de conexión",
+    "mobile": "Datos móviles",
+    "ethernet": "Cable Ethernet",
+    "unknown": "Tipo no detectado",
+    "name": "Nombre de la Wi-Fi",
+    "note": "Escribe el nombre que muestra tu dispositivo. El navegador no puede leerlo."
+  },
+  "en": {
+    "type": "Connection type",
+    "mobile": "Mobile data",
+    "ethernet": "Ethernet",
+    "unknown": "Type not detected",
+    "name": "Wi-Fi name",
+    "note": "Enter the name shown on your device. The browser cannot read it."
+  },
+  "fr": {
+    "type": "Type de connexion",
+    "mobile": "Données mobiles",
+    "ethernet": "Ethernet",
+    "unknown": "Type non détecté",
+    "name": "Nom du Wi-Fi",
+    "note": "Saisissez le nom affiché sur votre appareil. Le navigateur ne peut pas le lire."
+  },
+  "de": {
+    "type": "Verbindungstyp",
+    "mobile": "Mobile Daten",
+    "ethernet": "Ethernet",
+    "unknown": "Typ nicht erkannt",
+    "name": "WLAN-Name",
+    "note": "Gib den auf deinem Gerät angezeigten Namen ein. Der Browser kann ihn nicht lesen."
+  },
+  "it": {
+    "type": "Tipo di connessione",
+    "mobile": "Dati mobili",
+    "ethernet": "Ethernet",
+    "unknown": "Tipo non rilevato",
+    "name": "Nome della rete Wi-Fi",
+    "note": "Inserisci il nome mostrato sul dispositivo. Il browser non può leggerlo."
+  },
+  "pt": {
+    "type": "Tipo de ligação",
+    "mobile": "Dados móveis",
+    "ethernet": "Ethernet",
+    "unknown": "Tipo não detetado",
+    "name": "Nome da rede Wi-Fi",
+    "note": "Introduz o nome mostrado no dispositivo. O navegador não o consegue ler."
+  },
+  "nl": {
+    "type": "Verbindingstype",
+    "mobile": "Mobiele data",
+    "ethernet": "Ethernet",
+    "unknown": "Type niet gedetecteerd",
+    "name": "Wifi-naam",
+    "note": "Voer de naam op je apparaat in. De browser kan die niet uitlezen."
+  },
+  "pl": {
+    "type": "Typ połączenia",
+    "mobile": "Dane mobilne",
+    "ethernet": "Ethernet",
+    "unknown": "Nie wykryto typu",
+    "name": "Nazwa sieci Wi-Fi",
+    "note": "Wpisz nazwę widoczną na urządzeniu. Przeglądarka nie może jej odczytać."
+  },
+  "sv": {
+    "type": "Anslutningstyp",
+    "mobile": "Mobildata",
+    "ethernet": "Ethernet",
+    "unknown": "Typen kunde inte identifieras",
+    "name": "Wi-Fi-namn",
+    "note": "Ange namnet som visas på enheten. Webbläsaren kan inte läsa det."
+  },
+  "ro": {
+    "type": "Tipul conexiunii",
+    "mobile": "Date mobile",
+    "ethernet": "Ethernet",
+    "unknown": "Tip nedetectat",
+    "name": "Numele rețelei Wi-Fi",
+    "note": "Introdu numele afișat pe dispozitiv. Browserul nu îl poate citi."
+  },
+  "el": {
+    "type": "Τύπος σύνδεσης",
+    "mobile": "Δεδομένα κινητής",
+    "ethernet": "Ethernet",
+    "unknown": "Άγνωστος τύπος",
+    "name": "Όνομα Wi-Fi",
+    "note": "Πληκτρολόγησε το όνομα που εμφανίζεται στη συσκευή σου. Το πρόγραμμα περιήγησης δεν μπορεί να το διαβάσει."
+  }
+};
+const networkInfo=navigator.connection;
+const typeSelect=document.getElementById('network-type');
+const wifiName=document.getElementById('wifi-name');
+let detectedType;
+function updateNetworkFields(){
+  const type=networkInfo?.type;
+  const supported=['wifi','cellular','ethernet'].includes(type)?type:'';
+  if(detectedType!==supported){
+    detectedType=supported;
+    typeSelect.value=supported;
+    wifiName.value='';
+  }
+  const usingWifi=typeSelect.value==='wifi';
+  document.getElementById('wifi-field').hidden=!usingWifi;
+  document.getElementById('wifi-note').hidden=!usingWifi;
+  const copy=networkCopy[lang];
+  document.getElementById('network-type-label').textContent=copy.type;
+  document.getElementById('wifi-name-label').textContent=copy.name;
+  document.getElementById('wifi-note').textContent=copy.note;
+  typeSelect.options[0].textContent=copy.unknown;
+  typeSelect.options[2].textContent=copy.mobile;
+  typeSelect.options[3].textContent=copy.ethernet;
+}
+typeSelect.addEventListener('change',()=>{
+  if(typeSelect.value!=='wifi')wifiName.value='';
+  updateNetworkFields();
+});
+networkInfo?.addEventListener('change',updateNetworkFields);
+window.addEventListener('offline',()=>{wifiName.value='';});
 function applyLang(l){
   lang=l;const t=T[l];document.documentElement.lang=l;
   document.getElementById('hero-tagline').textContent=t.heading;
@@ -868,7 +1014,7 @@ function applyLang(l){
   document.querySelectorAll('.lang-opt').forEach(b=>b.classList.toggle('active',b.dataset.code===l));
   if(phase==='idle')setStatus(t.idle,idleColor(),false);
   if(phase==='done')renderOutcome();
-  updateBtn();renderHistory();updateConnCard();updateEstimate();
+  updateBtn();renderHistory();updateConnCard();updateNetworkFields();updateEstimate();
 }
 const ddEl=document.getElementById('lang-dropdown');
 Object.entries(LANGS).forEach(([code,name])=>{
@@ -918,19 +1064,23 @@ function updateBtn(){
 function fmtSpd(v){return v===null?'N/A':v<10?v.toFixed(1):Math.round(v).toString();}
 
 // ══ HISTORY ══
-const LS='shpulse_v3';const MH=3;
-function loadH(){try{return JSON.parse(localStorage.getItem(LS)||'[]');}catch{return[];}}
+const LS='shpulse_v3';const MH=10;
+function loadH(){
+  try{
+    const records=JSON.parse(localStorage.getItem(LS)||'[]');
+    return Array.isArray(records)?records.filter(r=>r&&Number.isFinite(r.ts)).slice(0,MH):[];
+  }catch{return[];}
+}
 function saveH(h){try{localStorage.setItem(LS,JSON.stringify(h));}catch{}}
-function addR(r){const h=loadH();h.unshift({...r,ts:Date.now()});if(h.length>MH)h.pop();saveH(h);}
+function addR(r){saveH([{...r,ts:Date.now()},...loadH()].slice(0,MH));}
 function fmtDate(ts){
-  const d=new Date(ts),now=new Date();
-  const isToday=d.toDateString()===now.toDateString();
-  const yest=new Date(now);yest.setDate(yest.getDate()-1);
-  const isYest=d.toDateString()===yest.toDateString();
-  const time=d.toTimeString().slice(0,5);
-  if(isToday)return T[lang].today+'\n'+time;
-  if(isYest)return T[lang].yesterday+'\n'+time;
-  return (d.getDate()+'/'+(d.getMonth()+1))+'\n'+time;
+  return new Intl.DateTimeFormat(lang,{dateStyle:'short',timeStyle:'short'}).format(ts);
+}
+function networkSummary(record){
+  const copy=networkCopy[lang];
+  const kind=record.networkType==='wifi'?'Wi-Fi':
+    record.networkType==='cellular'?copy.mobile:record.networkType==='ethernet'?copy.ethernet:copy.unknown;
+  return [record.isp||T[lang].connUnavailable,kind,record.networkType==='wifi'?record.ssid:null].filter(Boolean).join(' · ');
 }
 function renderHistory(){
   const h=loadH(),list=document.getElementById('history-list'),empty=document.getElementById('hist-empty-msg');
@@ -942,7 +1092,8 @@ function renderHistory(){
     const qc=recQColor(r);
     document.getElementById('cr-quality-badge').textContent=recQLabel(r);
     document.getElementById('cr-quality-badge').style.color=qc;
-    document.getElementById('cr-datetime').textContent=fmtDate(r.ts).replace('\n',' · ');
+    document.getElementById('cr-datetime').textContent=fmtDate(r.ts);
+    document.getElementById('cr-network').textContent=networkSummary(r);
   }else cr.classList.remove('show');
   list.querySelectorAll('.hist-item').forEach(e=>e.remove());
   const past=h.slice(1);
@@ -956,12 +1107,17 @@ function renderHistory(){
       <span class="hist-num">${i+2}</span>
       <div class="hist-bar" style="background:${qc};opacity:.55"></div>
       <div class="hist-primary">
-        <div class="hist-p"><div class="hist-p-v" style="color:var(--cyan)">${r.dl??'—'}</div><div class="hist-p-l">↓ Mb</div></div>
+        <div class="hist-p"><div class="hist-p-v" style="color:var(--cyan)"></div><div class="hist-p-l">↓ Mb</div></div>
         <div class="hist-sep"></div>
-        <div class="hist-p"><div class="hist-p-v" style="color:var(--purple)">${r.ul??'—'}</div><div class="hist-p-l">↑ Mb</div></div>
+        <div class="hist-p"><div class="hist-p-v" style="color:var(--purple)"></div><div class="hist-p-l">↑ Mb</div></div>
       </div>
       <div class="hist-quality" style="color:${qc}">${ql}</div>
-      <div class="hist-date">${fmtDate(r.ts)}</div>`;
+      <div class="hist-meta"><div class="hist-date"></div><div class="hist-network"></div></div>`;
+    const [download,upload]=el.querySelectorAll('.hist-p-v');
+    download.textContent=r.dl??'-';
+    upload.textContent=r.ul??'-';
+    el.querySelector('.hist-date').textContent=fmtDate(r.ts);
+    el.querySelector('.hist-network').textContent=networkSummary(r);
     list.appendChild(el);
   });
 }
@@ -1142,7 +1298,9 @@ async function measureUpload(deadline,onLive,outer){
 // ══ CONNECTION DETECTION ══
 // Informativa, independent del test: mai bloqueja ni fa fallar el diagnòstic.
 let connState={status:'pending',isp:null,ip:null,city:null,colo:null};
+let connectionRequest=0;
 async function detectConnection(){
+  const request=++connectionRequest;
   const data={isp:null,ip:null,city:null,colo:null};
   try{
     const r=await withTO(fetch('https://speed.cloudflare.com/cdn-cgi/trace',{cache:'no-store'}),3500);
@@ -1173,9 +1331,12 @@ async function detectConnection(){
       }
     }catch{}
   }
-  connState=(data.ip||data.isp||data.colo)?{status:'ok',...data}:{status:'fail',...data};
-  updateConnCard();
-  return connState;
+  const next={status:(data.ip||data.isp||data.colo)?'ok':'fail',...data};
+  if(request===connectionRequest){
+    connState=next;
+    updateConnCard();
+  }
+  return next;
 }
 function updateConnCard(){
   const t=T[lang];
@@ -1283,7 +1444,11 @@ async function runTest(){
   document.getElementById('unit-ul').textContent='Mbps';
   setTarget(0,'#c9a84c');stopTimer();clearProgressSteps();updateEstimate();
   lastResult={dl:null,ul:null};
-  if(connState.status!=='ok')detectConnection();
+  updateNetworkFields();
+  const networkType=typeSelect.value;
+  const ssid=networkType==='wifi'?wifiName.value.trim():'';
+  let isp=null;
+  detectConnection().then(connection=>{isp=connection.isp;});
 
   // PREP
   phase='prep';setProgressStep('prep');
@@ -1347,7 +1512,7 @@ async function runTest(){
   // Gauge central: velocitat final de baixada (valor mesurat); sense mesura vàlida, estat neutre "—"
   if(dl.mbps!==null)setTarget(dl.mbps,PC.download,true);else setTarget(0,'#c9a84c');
   renderOutcome();
-  addR(lastResult);renderHistory();
+  addR({...lastResult,networkType,ssid,isp});renderHistory();
   updateBtn();busy=false;testCtl=null;updateEstimate();
 }
 
