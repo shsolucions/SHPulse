@@ -428,7 +428,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #2781ff;outline-offset:3p
 .hist-network{font-size:11px;color:var(--text-dim);overflow-wrap:anywhere;line-height:1.4}
 .hist-meta .hist-date{font-size:11px;white-space:normal}
 #cr-network{text-align:left;margin-top:8px}
+.pulse-update[hidden],.pulse-update [hidden],#pulse-update-wait[hidden],#pulse-update-status[hidden]{display:none!important}
+.pulse-update{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:0 0 12px;border:1px solid #a6c8fb;border-radius:14px;background:#e8f2ff;color:#10294d}
+.pulse-update-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pulse-update button,#pulse-update-dialog button{cursor:pointer;min-height:44px;padding:8px 14px;border:1px solid #97add1;border-radius:9px;font:inherit;color:#10294d;background:#fff}
+.pulse-update button:first-child,#pulse-update-confirm{background:#164aab!important;color:#fff!important}
+#pulse-update-dialog{width:min(420px,calc(100% - 32px));margin:auto;border:1px solid #a6c8fb;border-radius:16px;padding:20px;background:#f1f7ff;color:#10294d}
+#pulse-update-dialog::backdrop{background:#06173999}
+#pulse-update-dialog p{margin:12px 0}
+#pulse-update-status{padding:9px 14px;margin-bottom:12px;color:#10294d;background:#e8f2ff;border-radius:12px}
 </style>
+<meta name="shpulse-release" content="__SH_PULSE_RELEASE__">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbol-bank">
@@ -472,7 +482,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #2781ff;outline-offset:3p
 <div id="app"><div id="ambient"></div><aside class="rail"><div class="rail-brand"><svg class="monogram" aria-hidden="true" focusable="false"><use href="#sh-radar"/></svg>
   <strong><b>SH</b> PULSE</strong><small>Network Intelligence</small></div>
   <div class="router-tile"><svg class="router-image" aria-hidden="true" focusable="false"><use href="#router-art"/></svg><strong data-copy="test">Diagnòstic</strong><small>SH Pulse · Network Intelligence</small></div></aside><div class="workspace"><header id="topbar"><a id="logo-wrap" href="#hero" aria-label="SH Pulse"><svg class="monogram" aria-hidden="true" focusable="false"><use href="#sh-radar"/></svg><span class="brand-name"><b>SH</b> PULSE</span><span class="brand-caption">Network Intelligence</span></a>
-  <div class="top-tools"><svg class="ico top-wifi" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg></div></header><main class="dashboard"><section id="hero"><div><h1 id="hero-tagline">Diagnòstic de la teva connexió</h1>
+  <div class="top-tools"><svg class="ico top-wifi" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg></div></header><main class="dashboard">
+<section id="pulse-update" class="pulse-update" hidden aria-labelledby="pulse-update-title">
+<strong id="pulse-update-title" role="status">Actualització disponible</strong>
+<div class="pulse-update-actions"><button type="button" id="pulse-update-open">Actualitza</button><button type="button" id="pulse-update-later">Més tard</button></div>
+</section>
+<p id="pulse-update-status" role="status" hidden></p>
+<dialog id="pulse-update-dialog" aria-labelledby="pulse-update-heading" aria-describedby="pulse-update-description">
+<strong id="pulse-update-heading">Actualitza SH Pulse</strong>
+<p id="pulse-update-description">Es carregarà la versió publicada. L’historial de proves es mantindrà.</p>
+<p id="pulse-update-wait" role="status" hidden>Acaba la prova de velocitat abans d’actualitzar.</p>
+<div class="pulse-update-actions"><button type="button" id="pulse-update-cancel" autofocus>Cancel·la</button><button type="button" id="pulse-update-confirm">Confirma</button></div>
+</dialog>
+<section id="hero"><div><h1 id="hero-tagline">Diagnòstic de la teva connexió</h1>
     <p id="hero-caps"></p></div><div class="hero-controls"><div style="position:relative">
     <button id="lang-btn">
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -1513,7 +1535,7 @@ async function runTest(){
   if(dl.mbps!==null)setTarget(dl.mbps,PC.download,true);else setTarget(0,'#c9a84c');
   renderOutcome();
   addR({...lastResult,networkType,ssid,isp});renderHistory();
-  updateBtn();busy=false;testCtl=null;updateEstimate();
+  updateBtn();busy=false;testCtl=null;updateEstimate();document.dispatchEvent(new Event('shpulse:test-finished'));
 }
 
 // ══ TIME THEME (5 franges) ══
@@ -1558,6 +1580,69 @@ try{
 const tm=document.createElement('meta');tm.name='theme-color';tm.content=THEME_BG[getTimeTheme()]||'#07080f';document.head.appendChild(tm);
 _applyThemeVisuals(getTimeTheme());
 setInterval(applyTimeTheme,60000);
+// Release notices belong to this installed web app, not to the iOS launcher.
+(()=>{
+  const current=document.querySelector('meta[name="shpulse-release"]')?.content;
+  const valid=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
+  if(!valid(current))return;
+  const get=id=>document.getElementById('pulse-update'+id);
+  const banner=get(''),dialog=get('-dialog'),confirm=get('-confirm'),status=get('-status'),wait=get('-wait');
+  const messages={
+    ca:['Actualització disponible','Actualitza','Més tard','Actualitza SH Pulse','Es carregarà la versió publicada. L’historial de proves es mantindrà.','Acaba la prova de velocitat abans d’actualitzar.','Cancel·la','Confirma','SH Pulse està actualitzat.'],
+    es:['Actualización disponible','Actualizar','Más tarde','Actualizar SH Pulse','Se cargará la versión publicada. Se conservará el historial de pruebas.','Termina la prueba de velocidad antes de actualizar.','Cancelar','Confirmar','SH Pulse está actualizado.'],
+    en:['Update available','Update','Later','Update SH Pulse','The published version will load. Your test history will be kept.','Finish the speed test before updating.','Cancel','Confirm','SH Pulse is up to date.']
+  };
+  const labels=['-title','-open','-later','-heading','-description','-wait','-cancel','-confirm','-status'];
+  function localize(){const copy=messages[document.documentElement.lang]||messages.en;labels.forEach((id,i)=>get(id).textContent=copy[i]);}
+  localize();
+  new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  const acceptedKey='shpulse:accepted-release',requestedKey='shpulse:requested-release';
+  function storage(area,method,...args){try{return window[area][method](...args);}catch{return null;}}
+  let accepted=storage('localStorage','getItem',acceptedKey),available=null,dismissed=null,checking=false,lastCheck=-Infinity;
+  function accept(){accepted=current;storage('localStorage','setItem',acceptedKey,current);}
+  if(!valid(accepted))accept();
+  if(storage('sessionStorage','getItem',requestedKey)===current){
+    accept();
+    storage('sessionStorage','removeItem',requestedKey);
+    status.hidden=false;
+  }
+  async function check(force=false){
+    if(busy||checking||(!force&&performance.now()-lastCheck<1500)||!navigator.onLine)return;
+    checking=true;lastCheck=performance.now();
+    const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),5000);
+    try{
+      const response=await fetch('/app-version.json',{cache:'no-store',credentials:'omit',signal:ctl.signal});
+      if(!response.ok)return;
+      const {release}=await response.json();
+      if(!valid(release))return;
+      available=release!==current?release:accepted!==current?current:null;
+      if(!available&&dialog.open)dialog.close();
+      banner.hidden=!available||dismissed===available;
+    }catch{/* A missing connection must not interfere with measurements. */}
+    finally{clearTimeout(timeout);checking=false;}
+  }
+  function showBusy(){confirm.disabled=busy;wait.hidden=!busy;}
+  get('-open').addEventListener('click',()=>{if(!available||dialog.open)return;showBusy();dialog.showModal();});
+  get('-cancel').addEventListener('click',()=>dialog.close());
+  get('-later').addEventListener('click',()=>{dismissed=available;banner.hidden=true;});
+  confirm.addEventListener('click',()=>{
+    if(!available)return;
+    showBusy();
+    if(busy)return;
+    if(available===current){
+      accept();available=null;banner.hidden=true;dialog.close();status.hidden=false;return;
+    }
+    confirm.disabled=true;
+    storage('sessionStorage','setItem',requestedKey,available);
+    window.location.reload();
+  });
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void check();});
+  window.addEventListener('focus',()=>void check());
+  window.addEventListener('pageshow',e=>{if(e.persisted)void check(true);});
+  window.addEventListener('online',()=>void check(true));
+  document.addEventListener('shpulse:test-finished',()=>{if(dialog.open)showBusy();void check(true);});
+  void check();
+})();
 </script>
 </body>
 </html>
